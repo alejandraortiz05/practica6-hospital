@@ -2,6 +2,11 @@ name: CI
 
 on: [push, pull_request] # El workflow se ejecuta cuando se hace push o se crea o actualiza un pull request
 
+permissions:
+  contents: read
+  checks: write        # Permite a dorny/test-reporter crear la pestaña de resultados
+  pull-requests: write # Permite publicar resultados si estás en un Pull Request
+
 jobs:
   build:
     runs-on: ubuntu-latest
