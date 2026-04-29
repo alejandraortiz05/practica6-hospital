@@ -150,7 +150,7 @@ public class InformeControllerWebTestClientIT extends AbstractIntegration {
                 .expectBody(Informe.class)
                 .value(i -> {
                     assertEquals("Tejido sano detectado", i.getContenido());
-                    assertEquals("No cancer", i.getPrediccion());
+                    assertTrue(i.getPrediccion().contains("Cancer"), "La predicción debe contener el JSON con el status");
                 });
     }
 

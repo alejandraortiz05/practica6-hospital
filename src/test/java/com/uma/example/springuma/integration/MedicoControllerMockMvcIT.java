@@ -46,7 +46,7 @@ public class MedicoControllerMockMvcIT extends AbstractIntegration {
     void crearMedico_recuperaPorID() throws Exception {
         crearMedico(medico);
 
-        mockMvc.perform(get("/medico" + medico.getId()))
+        mockMvc.perform(get("/medico/" + medico.getId()))
             .andExpect(status().isOk())
             .andExpect(content().contentType("application/json"))
             .andExpect(jsonPath("$.nombre").value("Miguel"))
