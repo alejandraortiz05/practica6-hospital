@@ -28,7 +28,7 @@ jobs:
         if: always() # se ejecuta incluso si el paso anterior falla, para asegurar que se suban los reportes de tests aunque haya fallos
         with:
           name: Integration Tests
-          path: target/failsafe-reports/*.xml
+          path: 'target/failsafe-reports/TEST-*.xml'
           reporter: java-junit
 
       - name: Upload Jacoco coverage report
